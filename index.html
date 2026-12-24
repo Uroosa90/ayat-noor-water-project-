@@ -193,15 +193,22 @@
           <label><input type="radio" name="frequency" value="One-time" checked> One-time</label>
           <label><input type="radio" name="frequency" value="Monthly"> Monthly</label>
         </div>
-        <strong>Choose an amount (GBP)</strong>
+        <strong>Choose your donation currency</strong>
+        <div class="donation-options">
+          <label><input type="radio" name="currency" value="USD" checked> USD ($)</label>
+          <label><input type="radio" name="currency" value="GBP"> GBP (£)</label>
+          <label><input type="radio" name="currency" value="EUR"> EUR (€)</label>
+          <label><input type="radio" name="currency" value="PKR"> PKR (Rs)</label>
+        </div>
+        <strong>Choose an amount in your selected currency</strong>
         <div class="donation-options amount-options" aria-label="Donation amount">
-          <button type="button" data-amount="25" aria-pressed="true">£25</button>
-          <button type="button" data-amount="50" aria-pressed="false">£50</button>
-          <button type="button" data-amount="100" aria-pressed="false">£100</button>
+          <button type="button" data-amount="25" aria-pressed="true">25</button>
+          <button type="button" data-amount="50" aria-pressed="false">50</button>
+          <button type="button" data-amount="100" aria-pressed="false">100</button>
           <button type="button" data-amount="custom" aria-pressed="false">Custom</button>
         </div>
         <div class="donation-fields">
-          <label>Custom amount (£)<input id="custom-amount" type="number" min="1" step="1" placeholder="Enter amount" inputmode="numeric"></label>
+          <label>Custom amount<input id="custom-amount" type="number" min="1" step="any" placeholder="Enter amount" inputmode="decimal"></label>
           <label>Dedication name (optional)<input id="dedication-name" type="text" maxlength="80" placeholder="Name for dedication"></label>
         </div>
         <a class="btn btn-block" id="donation-whatsapp" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20please%20share%20verified%20donation%20details.">Continue on WhatsApp</a>
@@ -247,10 +254,29 @@
   let selectedAmount='25';
   function updateDonationLink(){
     const frequency=document.querySelector('input[name="frequency"]:checked')?.value||'One-time';
+    const currency=document.querySelector('input[name="currency"]:checked')?.value||'USD';
+    const symbols={USD:'
+  }
+  amountButtons.forEach(button=>button.addEventListener('click',()=>{
+    selectedAmount=button.dataset.amount;
+    amountButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    customAmount.disabled=selectedAmount!=='custom';
+    updateDonationLink();
+  }));
+  customAmount.disabled=true;
+  customAmount.addEventListener('input',updateDonationLink);
+  dedicationName.addEventListener('input',updateDonationLink);
+  document.querySelectorAll('input[name="frequency"],input[name="currency"]').forEach(input=>input.addEventListener('change',updateDonationLink));
+  updateDonationLink();
+
+</script>
+</body>
+</html>
+,GBP:'£',EUR:'€',PKR:'Rs '};
     const amount=selectedAmount==='custom'?customAmount.value:selectedAmount;
     const dedication=dedicationName.value.trim();
-    const amountText=amount&&Number(amount)>0?'£'+amount:'an amount to be confirmed';
-    const message='Assalamualaikum, I would like to enquire about a '+frequency.toLowerCase()+' donation of '+amountText+' for Ayat Noor Water Project.'+(dedication?' Please advise about dedication in the name of '+dedication+'.':'')+' Please share the verified project and payment details.';
+    const amountText=amount&&Number(amount)>0?symbols[currency]+amount+' '+currency:'an amount to be confirmed in '+currency;
+    const message='Assalamualaikum, I would like to enquire about a '+frequency.toLowerCase()+' donation of '+amountText+' for Ayat Noor Water Project.'+(dedication?' Please advise about dedication in the name of '+dedication+'.':'')+' Please share the verified project and payment details. I will verify the recipient details before sending.';
     donationLink.href='https://wa.me/923147500856?text='+encodeURIComponent(message);
   }
   amountButtons.forEach(button=>button.addEventListener('click',()=>{
