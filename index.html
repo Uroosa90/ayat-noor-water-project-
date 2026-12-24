@@ -4,263 +4,181 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#075d65">
-  <meta name="description" content="Explore Ayat Noor Water Project's hand pump and motor well water project options in Sindh, Pakistan. Contact us on WhatsApp for details.">
+  <meta name="description" content="Ayat Noor Water Project shares hand pump and solar water pump options for communities in Sindh, Pakistan.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ayat Noor Water Project">
-  <meta property="og:description" content="Learn about water project options for villages in Sindh, Pakistan.">
+  <meta property="og:description" content="Explore hand pump and solar water pump projects supporting access to clean water in Sindh, Pakistan.">
   <meta property="og:url" content="https://ayat-noor-water.netlify.app/">
   <link rel="canonical" href="https://ayat-noor-water.netlify.app/">
-  <title>Ayat Noor Water Project | Water Projects in Sindh</title>
+  <title>Ayat Noor Water Project | Clean Water in Sindh, Pakistan</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #193d49;
-      --teal: #075d65;
-      --teal-bright: #087f80;
-      --mint: #eaf8f7;
-      --page: #f4fbfc;
-      --green: #12834c;
-      --white: #fff;
-      --shadow: 0 12px 32px rgba(7, 93, 101, .09);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      background: var(--page);
-      color: var(--ink);
-    }
-    a { color: inherit; }
-    a:focus-visible {
-      outline: 3px solid #e6a700;
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-    .skip-link {
-      position: absolute;
-      left: 12px;
-      top: -60px;
-      z-index: 10;
-      padding: 10px 14px;
-      background: var(--white);
-      color: var(--teal);
-      border-radius: 8px;
-    }
-    .skip-link:focus { top: 12px; }
-
-    .site-header { background: var(--teal); }
-    .nav {
-      width: min(1100px, 100%);
-      margin: 0 auto;
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand {
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1.05rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 22px;
-    }
-    .nav-links a {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .nav-links a:hover { text-decoration: underline; }
-
-    .hero {
-      padding: clamp(56px, 9vw, 100px) 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #dff5f3, #effbfa);
-    }
-    .hero-inner { max-width: 760px; margin: 0 auto; }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--teal);
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0 auto 14px;
-      max-width: 720px;
-      color: var(--teal-bright);
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-    }
-    .hero p { max-width: 620px; margin: 0 auto 24px; font-size: 1.1rem; }
-
-    .button {
-      display: inline-block;
-      padding: 13px 21px;
-      border: 2px solid var(--green);
-      border-radius: 10px;
-      background: var(--green);
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .button:hover { transform: translateY(-2px); background: #0d6d3e; }
-    .button-secondary {
-      background: transparent;
-      color: var(--teal);
-      border-color: var(--teal);
-    }
-    .button-secondary:hover { background: #e1f2f1; }
-
-    .section {
-      width: min(1000px, 100%);
-      margin: 0 auto;
-      padding: clamp(42px, 7vw, 72px) 20px;
-      text-align: center;
-    }
-    .section h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
-    .section-intro { max-width: 650px; margin: 0 auto 28px; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      text-align: left;
-    }
-    .card {
-      overflow: hidden;
-      padding: 18px;
-      border: 1px solid #d7eeeb;
-      border-radius: 18px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-    .card h3 { margin: 2px 0 12px; color: var(--teal); font-size: 1.35rem; }
-    .card img {
-      display: block;
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: var(--mint);
-    }
-    .card p { min-height: 3.2em; }
-    .price { margin: 12px 0; color: var(--teal-bright); font-size: 2rem; font-weight: 700; }
-    .price-note { margin: -8px 0 14px; color: #526b70; font-size: .9rem; }
-
-    .contact-panel {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: clamp(24px, 5vw, 42px);
-      border-radius: 20px;
-      background: var(--mint);
-    }
-    .contact-panel p { margin: 8px auto 22px; max-width: 580px; }
-
-    footer {
-      padding: 28px 20px;
-      background: #173f4d;
-      color: var(--white);
-      text-align: center;
-    }
-    footer p { margin: 5px 0; }
-
-    @media (max-width: 680px) {
-      .nav { flex-direction: column; padding: 16px; }
-      .nav-links { gap: 8px 16px; }
-      .cards { grid-template-columns: 1fr; }
-      .card img { height: 210px; }
-      .card p { min-height: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
+    :root{--ink:#173b35;--teal:#075d55;--green:#13835d;--mint:#eaf5ef;--pale:#f6faf7;--gold:#dca72c;--muted:#64766f;--white:#fff;--line:#d8e6dd;--shadow:0 12px 34px rgba(20,70,53,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.65;color:var(--ink);background:#fff}img{max-width:100%;display:block}a{color:inherit}button,a{ -webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+    .wrap{width:min(1120px,100% - 40px);margin:auto}.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);box-shadow:0 3px 18px rgba(0,0,0,.07);backdrop-filter:blur(10px)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-weight:900;font-size:clamp(1.1rem,3vw,1.65rem);letter-spacing:-.04em;color:var(--teal);text-decoration:none;line-height:1.1}.brand span{display:block;font-size:.65rem;letter-spacing:.16em;color:var(--muted);margin-top:5px}.nav-links{display:flex;align-items:center;gap:24px}.nav-links a{text-decoration:none;font-weight:700;font-size:.94rem}.nav-links a:hover{color:var(--green)}.nav-cta,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;border:2px solid var(--green);transition:.2s}.nav-cta:hover,.btn:hover{background:#0d6849;border-color:#0d6849;transform:translateY(-1px)}.menu-toggle{display:none;border:0;background:transparent;color:var(--teal);font-size:1.8rem;padding:8px}
+    .hero{background:linear-gradient(115deg,rgba(5,64,55,.91),rgba(5,93,85,.72)),url('https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1800&q=85') center/cover;color:white;padding:clamp(70px,10vw,126px) 0}.hero-inner{max-width:760px}.eyebrow{font-size:.8rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#d9f2df;margin:0 0 14px}.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 20px}.hero p{font-size:clamp(1.05rem,2vw,1.22rem);max-width:650px;color:#eff8f2;margin:0 0 28px}.btn-light{background:#fff;color:var(--teal);border-color:#fff}.btn-light:hover{background:#eaf5ef;border-color:#eaf5ef}.hero-note{margin-top:20px;font-size:.9rem;color:#d8eee5}
+    section{scroll-margin-top:88px}.section{padding:clamp(54px,8vw,88px) 0}.section.alt{background:var(--pale)}.section-head{text-align:center;max-width:760px;margin:0 auto 38px}.kicker{color:var(--green);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:900;margin:0 0 8px}.section h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.2;letter-spacing:-.03em;margin:0 0 12px}.section-head p{color:var(--muted);margin:0}
+    .pump-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.pump-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.pump-card img{width:100%;height:250px;object-fit:cover}.pump-body{padding:26px}.pump-body h3{font-size:1.45rem;margin:0 0 8px;color:var(--teal)}.pump-body p{color:var(--muted);margin:0 0 18px}.price{font-size:2.25rem;font-weight:900;color:var(--green);line-height:1.2}.price small{font-size:.9rem;color:var(--muted);font-weight:600}.price-note{font-size:.82rem!important;margin:8px 0 18px!important}.btn-block{width:100%}
+    .contribution{margin:28px auto 0;max-width:900px;padding:24px;border-radius:18px;background:#fff6df;border:1px solid #f0dfb4;text-align:center}.contribution strong{color:#805a0d;font-size:1.2rem}.contribution p{margin:5px 0 0;color:#6f6247}
+    .compare-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}.compare-title{text-align:center;padding:25px 18px 10px;font-size:1.35rem;color:var(--teal);font-weight:900}.compare-table{width:100%;border-collapse:collapse;text-align:center}.compare-table th,.compare-table td{padding:18px 14px;border:1px solid var(--line)}.compare-table thead th{background:#f2f8f4;color:var(--teal)}.compare-table th:first-child,.compare-table td:first-child{text-align:left;font-weight:800;width:23%}.compare-table .recommended{background:#fff0c8}.compare-table tbody tr:nth-child(odd){background:#f0f8f3}.mobile-compare{display:none}
+    .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:step}.step{padding:22px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);counter-increment:step}.step:before{content:counter(step);display:grid;place-items:center;width:42px;height:42px;background:var(--gold);color:#fff;border-radius:50%;font-size:1.35rem;font-weight:900;margin-bottom:14px}.step h3{font-size:1rem;margin:0 0 8px}.step p{font-size:.9rem;color:var(--muted);margin:0}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery-grid figure{margin:0;border-radius:18px;overflow:hidden;background:#e9f2ec;box-shadow:var(--shadow)}.gallery-grid img{width:100%;height:230px;object-fit:cover;transition:transform .35s}.gallery-grid figure:hover img{transform:scale(1.04)}.gallery-grid figcaption{padding:11px 14px;background:#fff;font-weight:700;font-size:.92rem}
+    .map-panel{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}.map-panel iframe{width:100%;height:390px;border:0;display:block}.map-caption{padding:18px 22px;color:var(--muted);font-size:.92rem}.map-caption strong{color:var(--teal)}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.trust-card{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}.trust-card .symbol{font-size:1.8rem}.trust-card h3{margin:8px 0;color:var(--teal)}.trust-card p{margin:0;color:var(--muted);font-size:.94rem}
+    .faq{max-width:850px;margin:auto}.faq details{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:10px 0}.faq summary{font-weight:800;cursor:pointer;color:var(--teal)}.faq details p{color:var(--muted);margin:12px 0 0}
+    .contact-box{max-width:850px;margin:auto;padding:clamp(26px,5vw,48px);border-radius:24px;background:linear-gradient(135deg,#075d55,#13835d);color:#fff;text-align:center}.contact-box h2{margin:0 0 12px}.contact-box p{color:#e1f3e9;max-width:600px;margin:0 auto 24px}.contact-box .btn{background:#fff;color:var(--teal);border-color:#fff}
+    footer{background:#123e37;color:#e8f4ec;padding:40px 0 24px}.footer-row{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.footer-brand{font-size:1.25rem;font-weight:900}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#e8f4ec;text-decoration:none}.copyright{border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:18px;color:#bdd5c7;font-size:.85rem}
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:25;background:#168b54;color:white;text-decoration:none;font-weight:900;padding:13px 17px;border-radius:999px;box-shadow:0 6px 22px #0003}
+    @media(max-width:800px){.nav{min-height:70px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:#fff;box-shadow:0 12px 20px #0001;flex-direction:column;align-items:stretch;gap:14px}.nav-links.open{display:flex}.nav-links a{padding:5px 0}.nav-cta{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.wrap{width:min(100% - 30px,1120px)}.hero{padding:68px 0 76px}.pump-grid{grid-template-columns:1fr}.pump-card img{height:220px}.compare-table{display:none}.mobile-compare{display:grid;grid-template-columns:1fr;gap:14px;padding:16px}.compare-card{border:1px solid var(--line);border-radius:14px;overflow:hidden}.compare-card h3{padding:14px;margin:0;background:#f0f8f3;color:var(--teal)}.compare-card.recommended h3{background:#fff0c8}.compare-card ul{list-style:none;padding:12px 15px;margin:0}.compare-card li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1ed}.compare-card li:last-child{border:0}.compare-card li span{color:var(--muted);text-align:right}.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}.step:before{grid-row:span 2;margin:0}.step h3{margin:0 0 4px}.gallery-grid{gap:10px}.gallery-grid img{height:160px}.gallery-grid figcaption{font-size:.82rem;padding:9px}.map-panel iframe{height:300px}.whatsapp-float{right:12px;bottom:12px;padding:11px 14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home">Ayat Noor Water Project</a>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#projects">Water Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home">AYAT NOOR<span>WATER PROJECT</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#projects">Water Projects</a><a href="#comparison">Compare Pumps</a><a href="#gallery">Gallery</a><a href="#locations">Locations</a><a href="#contact">Contact</a>
     </nav>
-  </header>
+    <a class="nav-cta" href="#projects">Explore projects</a>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Clean water • Sindh, Pakistan</p>
+      <h1>Help bring clean water closer to every home.</h1>
+      <p>Explore hand pump and solar water pump projects that can support families and communities. Every project begins with understanding the local need.</p>
+      <a class="btn btn-light" href="#projects">Explore water projects <span aria-hidden="true">→</span></a>
+      <div class="hero-note">A water project can become a lasting source of benefit.</div>
+    </div>
+  </section>
 
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="page-title">
-      <div class="hero-inner">
-        <p class="eyebrow">Sindh, Pakistan</p>
-        <h1 id="page-title">Ayat Noor Water Project</h1>
-        <p>Explore ways to support access to clean drinking water for families in villages across Sindh.</p>
-        <a class="button" href="#projects">Explore Water Projects</a>
-      </div>
-    </section>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Water Project Options</h2>
-      <p class="section-intro">Learn about the available project options. Contact us on WhatsApp to discuss details and the next steps.</p>
-
-      <div class="cards">
-        <article class="card">
-          <h3>Hand Pump Project</h3>
-          <img
-            src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=800"
-            alt="Fresh water flowing from a water source"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async">
-          <p>Help provide a local family with access to a hand-pump water source.</p>
-          <div class="price">€50</div>
-          <p class="price-note">Displayed project amount; confirm details before proceeding.</p>
-          <a class="button" href="https://wa.me/923147500856?text=Hello%2C%20I%20would%20like%20details%20about%20the%20Hand%20Pump%20Project%20and%20the%20%E2%82%AC50%20amount." target="_blank" rel="noopener noreferrer">Ask about Hand Pump</a>
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Choose a project</p><h2>Water project options</h2><p>Choose the type of water project you would like to ask about. Final costs and feasibility are confirmed for each location before work begins.</p></div>
+      <div class="pump-grid">
+        <article class="pump-card">
+          <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1000&q=85" alt="Clean water flowing from a water source" loading="lazy">
+          <div class="pump-body"><h3>Manual hand pump</h3><p>A practical option for smaller rural communities where a manual water source is suitable.</p><div class="price">£150 <small>illustrative project cost</small></div><p class="price-note">Approximate figures shown for planning. Confirm the current local quote before donating.</p><a class="btn btn-block" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20please%20share%20details%20about%20the%20manual%20hand%20pump%20project%20(illustrative%20amount%20%C2%A3150).">Ask about hand pumps</a></div>
         </article>
-
-        <article class="card">
-          <h3>Motor Well Project</h3>
-          <img
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
-            alt="Green rural landscape"
-            width="800"
-            height="450"
-            loading="lazy"
-            decoding="async">
-          <p>Explore a motor-well option intended to help provide water to families in rural villages.</p>
-          <div class="price">€100</div>
-          <p class="price-note">Displayed project amount; confirm details before proceeding.</p>
-          <a class="button" href="https://wa.me/923147500856?text=Hello%2C%20I%20would%20like%20details%20about%20the%20Motor%20Well%20Project%20and%20the%20%E2%82%AC100%20amount." target="_blank" rel="noopener noreferrer">Ask about Motor Well</a>
+        <article class="pump-card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1000&q=85" alt="Solar panels in sunlight" loading="lazy">
+          <div class="pump-body"><h3>Solar water pump</h3><p>A larger-scale option to consider for communities, schools and other shared facilities where site conditions allow.</p><div class="price">£1,800 <small>illustrative project cost</small></div><p class="price-note">Approximate figures shown for planning. Confirm the current local quote before donating.</p><a class="btn btn-block" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20please%20share%20details%20about%20the%20solar%20water%20pump%20project%20(illustrative%20amount%20%C2%A31%2C800).">Ask about solar pumps</a></div>
         </article>
       </div>
-    </section>
+      <div class="contribution"><strong>Can't cover a full pump? A £25 contribution can help towards the next project.</strong><p>Ask us how smaller contributions can be combined and what project they will support.</p><p style="margin-top:14px"><a class="btn" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20I%20would%20like%20to%20ask%20about%20making%20a%20%C2%A325%20contribution%20towards%20a%20water%20pump.">Ask about a £25 contribution</a></p></div>
+    </div>
+  </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <h2 id="contact-title">Contact Ayat Noor Water Project</h2>
-        <p>Have a question about a water project? Contact us on WhatsApp to request information and confirm the project details.</p>
-        <a class="button" href="https://wa.me/923147500856?text=Hello%2C%20I%20would%20like%20more%20information%20about%20Ayat%20Noor%20Water%20Project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+  <section class="section alt" id="comparison">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Make an informed choice</p><h2>Hand pump or solar pump — which is right?</h2><p>Use this simple comparison as a starting point. Actual people served and lifespan depend on water depth, equipment, usage and maintenance.</p></div>
+      <div class="compare-wrap">
+        <div class="compare-title">Hand Pump vs Solar Pump</div>
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Manual hand pump</th><th class="recommended">★ Solar water pump · Recommended for larger sites</th></tr></thead>
+          <tbody>
+            <tr><td>Illustrative cost</td><td>£150</td><td>£1,800</td></tr>
+            <tr><td>People served</td><td>About 25 people</td><td>About 100 people</td></tr>
+            <tr><td>Indicative lifespan</td><td>10 years</td><td>20 years</td></tr>
+            <tr><td>Best suited to</td><td>Smaller villages</td><td>Larger communities and schools</td></tr>
+          </tbody>
+        </table>
+        <div class="mobile-compare">
+          <article class="compare-card"><h3>Manual hand pump</h3><ul><li>Cost <span>£150</span></li><li>People served <span>About 25</span></li><li>Lifespan <span>10 years</span></li><li>Best for <span>Smaller villages</span></li></ul></article>
+          <article class="compare-card recommended"><h3>★ Solar water pump · Recommended for larger sites</h3><ul><li>Cost <span>£1,800</span></li><li>People served <span>About 100</span></li><li>Lifespan <span>20 years</span></li><li>Best for <span>Large communities and schools</span></li></ul></article>
+        </div>
       </div>
-    </section>
-  </main>
+      <p style="text-align:center;color:var(--muted);font-size:.85rem;margin:14px 0 0">Figures reflect the comparison information supplied for this website and should be verified against each project's local assessment.</p>
+    </div>
+  </section>
 
-  <footer>
-    <strong>Ayat Noor Water Project</strong>
-    <p>Water project information for Sindh, Pakistan.</p>
-    <p>&copy; <span id="year">2026</span> Ayat Noor Water Project</p>
-  </footer>
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Clear steps</p><h2>How your donation is used</h2><p>From your first enquiry to project updates, these are the intended stages of a water project.</p></div>
+      <div class="steps">
+        <article class="step"><h3>Make an enquiry</h3><p>Contact us to discuss a project and the amount you wish to contribute.</p></article>
+        <article class="step"><h3>Project matching</h3><p>Your contribution is matched to a suitable project or the next project in the build queue.</p></article>
+        <article class="step"><h3>Installation</h3><p>Local conditions and feasibility are checked before the pump is installed.</p></article>
+        <article class="step"><h3>Photos and update</h3><p>Receive project photos and an update once the installation is completed.</p></article>
+        <article class="step"><h3>Ongoing benefit</h3><p>A functioning, maintained water source can continue benefiting the community.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="gallery">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Water access matters</p><h2>Water project gallery</h2><p>Illustrative water, rural community and solar-energy photographs. Replace these with your own verified installation photographs when available.</p></div>
+      <div class="gallery-grid">
+        <figure><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=800&q=80" alt="Water flowing from a tap" loading="lazy"><figcaption>Clean water access</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Solar panels under a clear sky" loading="lazy"><figcaption>Solar energy</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&q=80" alt="Fresh water and natural landscape" loading="lazy"><figcaption>Water resources</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800&q=80" alt="Rural natural landscape" loading="lazy"><figcaption>Rural communities</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80" alt="Green trees and sunlight" loading="lazy"><figcaption>Community environment</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="Open agricultural fields" loading="lazy"><figcaption>Village landscape</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="locations">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Sindh, Pakistan</p><h2>Project area and installations</h2><p>Explore the wider Sindh region. Exact pump installation pins will be shown only after individual locations have been verified.</p></div>
+      <div class="map-panel">
+        <iframe title="Map of Sindh, Pakistan" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=66.5%2C23.5%2C70.8%2C28.2&amp;layer=mapnik"></iframe>
+        <div class="map-caption"><strong>Installation map:</strong> This map shows the wider project region, not confirmed pump locations. Exact installation markers can be added when verified village names or coordinates are available.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="updates">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Transparency</p><h2>Project updates and donor recognition</h2><p>We want supporters to be able to follow the progress of the water project they help fund.</p></div>
+      <div class="trust-grid">
+        <article class="trust-card"><div class="symbol" aria-hidden="true">📷</div><h3>Completion photos</h3><p>Project photographs can be shared after installation and completion checks.</p></article>
+        <article class="trust-card"><div class="symbol" aria-hidden="true">📜</div><h3>Donor certificate</h3><p>For full-pump contributions, ask about a certificate with the dedicated donor name.</p></article>
+        <article class="trust-card"><div class="symbol" aria-hidden="true">🤝</div><h3>Group contributions</h3><p>Families, workplaces and community groups can ask about combining contributions towards a full pump.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Helpful information</p><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        <details><summary>What is the difference between a hand pump and a solar pump?</summary><p>A hand pump is operated manually and is generally suited to smaller-scale needs. A solar pump uses solar energy and may be suitable for larger shared water needs where the site and water source support it.</p></details>
+        <details><summary>Can I contribute a smaller amount?</summary><p>Yes. You can enquire about a £25 contribution towards a future pump project and ask how smaller contributions are combined.</p></details>
+        <details><summary>Will I receive photos after installation?</summary><p>Project photos and an update are intended to be shared after completion. Please confirm the reporting arrangements before contributing.</p></details>
+        <details><summary>Can a pump be dedicated in someone's name?</summary><p>Ask us about name dedication and the certificate arrangements available for a full-pump contribution.</p></details>
+        <details><summary>Are the costs fixed?</summary><p>The amounts shown are indicative figures from the supplied project reference. Confirm the current project cost, scope and payment method with us before sending money.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <p class="eyebrow">We are here to help</p><h2>Let's discuss a water project</h2>
+        <p>Contact Ayat Noor Water Project on WhatsApp for current costs, project availability, payment details and installation information.</p>
+        <a class="btn" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20I%20would%20like%20more%20information%20about%20Ayat%20Noor%20Water%20Project.">Chat on WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-row"><div><div class="footer-brand">Ayat Noor Water Project</div><div>Water project information • Sindh, Pakistan</div></div><div class="footer-links"><a href="#projects">Projects</a><a href="#comparison">Compare pumps</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></div>
+    <div class="copyright">© <span id="year">2026</span> Ayat Noor Water Project. All rights reserved.</div>
+  </div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/923147500856?text=Assalamualaikum%2C%20I%20need%20information%20about%20the%20water%20project." aria-label="Contact us on WhatsApp">WhatsApp</a>
+<script>
+  const menuButton=document.querySelector('.menu-toggle');
+  const navLinks=document.querySelector('.nav-links');
+  menuButton.addEventListener('click',()=>{const isOpen=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));menuButton.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');menuButton.textContent=isOpen?'×':'☰';});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰';}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
