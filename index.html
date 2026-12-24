@@ -31,6 +31,22 @@
     @media(max-width:800px){.nav{min-height:70px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:#fff;box-shadow:0 12px 20px #0001;flex-direction:column;align-items:stretch;gap:14px}.nav-links.open{display:flex}.nav-links a{padding:5px 0}.nav-cta{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.wrap{width:min(100% - 30px,1120px)}.hero{padding:68px 0 76px}.pump-grid{grid-template-columns:1fr}.pump-card img{height:220px}.compare-table{display:none}.mobile-compare{display:grid;grid-template-columns:1fr;gap:14px;padding:16px}.compare-card{border:1px solid var(--line);border-radius:14px;overflow:hidden}.compare-card h3{padding:14px;margin:0;background:#f0f8f3;color:var(--teal)}.compare-card.recommended h3{background:#fff0c8}.compare-card ul{list-style:none;padding:12px 15px;margin:0}.compare-card li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1ed}.compare-card li:last-child{border:0}.compare-card li span{color:var(--muted);text-align:right}.steps{grid-template-columns:1fr}.step{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}.step:before{grid-row:span 2;margin:0}.step h3{margin:0 0 4px}.gallery-grid{gap:10px}.gallery-grid img{height:160px}.gallery-grid figcaption{font-size:.82rem;padding:9px}.map-panel iframe{height:300px}.whatsapp-float{right:12px;bottom:12px;padding:11px 14px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  
+    .donation-panel{max-width:920px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,4vw,38px)}
+    .donation-panel h3{color:var(--teal);font-size:1.35rem;margin:0 0 8px}
+    .donation-panel .intro{color:var(--muted);margin:0 0 22px}
+    .donation-options{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
+    .donation-options label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#f8fbf8}
+    .donation-options input{accent-color:var(--green)}
+    .amount-options button{border:1px solid var(--line);background:#f7faf7;color:var(--teal);border-radius:12px;padding:12px 20px;font-weight:900;cursor:pointer}
+    .amount-options button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .donation-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+    .donation-fields label{display:block;font-weight:800;color:var(--teal);font-size:.92rem}
+    .donation-fields input{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+    .donation-note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+    .progress-note{margin-top:22px;padding:18px;border-radius:14px;background:var(--mint);color:var(--teal)}
+    @media(max-width:620px){.donation-fields{grid-template-columns:1fr}.donation-options{gap:7px}.donation-options label{padding:10px 12px}}
+
   </style>
 </head>
 <body>
@@ -195,6 +211,32 @@
   menuButton.addEventListener('click',()=>{const isOpen=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));menuButton.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');menuButton.textContent=isOpen?'×':'☰';});
   navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');menuButton.textContent='☰';}));
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  const amountButtons=[...document.querySelectorAll('[data-amount]')];
+  const customAmount=document.getElementById('custom-amount');
+  const dedicationName=document.getElementById('dedication-name');
+  const donationLink=document.getElementById('donation-whatsapp');
+  let selectedAmount='25';
+  function updateDonationLink(){
+    const frequency=document.querySelector('input[name="frequency"]:checked')?.value||'One-time';
+    const amount=selectedAmount==='custom'?customAmount.value:selectedAmount;
+    const dedication=dedicationName.value.trim();
+    const amountText=amount&&Number(amount)>0?'£'+amount:'an amount to be confirmed';
+    const message='Assalamualaikum, I would like to enquire about a '+frequency.toLowerCase()+' donation of '+amountText+' for Ayat Noor Water Project.'+(dedication?' Please advise about dedication in the name of '+dedication+'.':'')+' Please share the verified project and payment details.';
+    donationLink.href='https://wa.me/923147500856?text='+encodeURIComponent(message);
+  }
+  amountButtons.forEach(button=>button.addEventListener('click',()=>{
+    selectedAmount=button.dataset.amount;
+    amountButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    customAmount.disabled=selectedAmount!=='custom';
+    updateDonationLink();
+  }));
+  customAmount.disabled=true;
+  customAmount.addEventListener('input',updateDonationLink);
+  dedicationName.addEventListener('input',updateDonationLink);
+  document.querySelectorAll('input[name="frequency"]').forEach(input=>input.addEventListener('change',updateDonationLink));
+  updateDonationLink();
+
 </script>
 </body>
 </html>
